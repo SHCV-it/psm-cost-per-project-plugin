@@ -125,7 +125,7 @@ Permissions declared in `manifest.ts`: `sessions:read`, `records:read`, `records
 | 5 — Sidebar + drill-down | ✅ Done (scope/sort/time-range/search sidebar + Sessions/Models drill-down, Esc/back) |
 | 6 — Estimated cost + commands + i18n | ✅ Done (estimated $ from price table + show-estimated toggle + scope commands + en/de i18n) |
 | 7 — Validate & polish | ✅ Done (debug cleanup, numbers reconcile vs spike, a11y) |
-| 8 — npm publish | Next |
+| 8 — npm publish | ✅ Done (npm package, MIT, verified pack+install) |
 
 ## See also
 

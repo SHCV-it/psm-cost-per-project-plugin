@@ -94,6 +94,7 @@ export const manifest: PsmPluginManifest = {
   version: '0.1.0',
   defaultEnabled: true,
   runtime: { sdk: '^0.1.0', host: '>=0.6.3' },
+  package: { name: 'psm-cost-per-project', export: './dist/index.mjs' },
   // Pure aggregation — no agent:invoke. Records give us a durable per-session
   // cache; config is the fallback cache blob + settings.
   permissions: [

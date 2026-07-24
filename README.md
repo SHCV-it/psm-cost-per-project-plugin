@@ -42,14 +42,40 @@ pnpm typecheck    # tsc --noEmit
 pnpm dev          # vite watch during iteration (then Rebuild in PSM Dev Preview)
 ```
 
-## Load into PSM (Dev Preview)
+## Install
+
+### From npm (published)
+
+Once published, install into PSM's managed plugin workspace:
+
+```bash
+npm install --prefix ~/.pi/pi-session-manager/extensions/npm psm-cost-per-project
+```
+
+Then restart PSM (or reload plugins) — “Cost per Project” appears under
+**Settings → PSM Plugins** (source: npm) and in the app-views dropdown. No build
+step needed; the package ships the prebuilt `dist/index.mjs`.
+
+### From source (Dev Preview)
 
 1. Build: `pnpm build` → `dist/index.mjs`.
 2. In PSM: **Settings → PSM Plugins → Dev Preview → add this project directory**.
 3. The directory has `package.json#psm.extensions` pointing at `./dist/index.mjs`
    and an `npm run build` script.
 4. **Rebuild** on the dev-plugin row after each source change.
-5. Open the view via Cmd+K → "Cost per Project: Open", or the app sidebar.
+5. Open the view via Cmd+K → “Cost per Project: Open”, or the app sidebar.
+
+### Publishing
+
+```bash
+pnpm test && pnpm build   # prepublishOnly runs these automatically
+npm publish               # or: npm publish --access public
+```
+
+The published tarball contains only `dist/`, `README.md`, `LICENSE`, and
+`package.json` (no source or devDeps) — `files` in `package.json` enforces this.
+The plugin has **no runtime dependencies**: the bundle is self-contained ESM
+and React is injected by the PSM host via `globalThis.__PSM_HOST_REACT__`.
 
 ## Status
 
@@ -63,7 +89,7 @@ pnpm dev          # vite watch during iteration (then Rebuild in PSM Dev Preview
 | **5 — Sidebar + drill-down** | ✅ **Done** — scope/sort/time-range/search sidebar (shared filter store) + click-project drill-down (Sessions + Models tabs, Esc/back) |
 | **6 — Estimated cost + commands + i18n** | ✅ **Done** — per-category price table (pi.dev/models defaults for glm-5.2/deepseek-v4-*) → estimated $ for unpriced models; show-estimated toggle; commands set scope (open=all, openProject=current); en-US + de-DE i18n |
 | **7 — Validate & polish** | ✅ **Done** — debug logging/footer removed; numbers reconcile ($178.05 / 1.40B tok vs spike, drift = 5 new sessions); keyboard a11y (Enter on row, Esc to exit); edge states |
-| 8 — npm publish | Next — package into PSM managed workspace; verify on a clean profile |
+| **8 — npm publish** | ✅ **Done** — npm package `psm-cost-per-project` (MIT); `files`-scoped tarball = dist + README + LICENSE + package.json (no source/devDeps); verified `npm install` into a managed-workspace dir (entry resolves); no runtime deps |
 
 ## Architecture
 

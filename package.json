@@ -1,14 +1,51 @@
 {
-  "name": "@local/psm-cost-per-project",
+  "name": "psm-cost-per-project",
   "version": "0.1.0",
+  "description": "Pi Session Manager plugin: total AI spend broken down by project (working directory), with session/token counts, per-model cost splits, and estimated cost for unpriced models.",
   "type": "module",
-  "private": true,
-  "description": "PSM plugin: total AI spend broken down by project (working directory), with session counts, token counts, and per-model cost splits.",
+  "license": "MIT",
+  "author": "donkey <olaverick17@gmail.com>",
+  "homepage": "https://github.com/SHCV-it/psm-cost-per-project-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SHCV-it/psm-cost-per-project-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SHCV-it/psm-cost-per-project-plugin/issues"
+  },
+  "keywords": [
+    "pi-session-manager",
+    "psm",
+    "pi",
+    "cost",
+    "tokens",
+    "spend",
+    "analytics",
+    "plugin"
+  ],
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": "./dist/index.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm test && pnpm build"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
