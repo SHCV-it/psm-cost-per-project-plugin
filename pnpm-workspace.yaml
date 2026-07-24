@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: set this to true or false
+# pnpm 11 moved build-script allow-listing here from package.json.
+# esbuild needs its postinstall to verify the native binary used by vite.
+onlyBuiltDependencies:
+  - esbuild
+# Don't block `pnpm run`/`exec` on a pre-flight install check.
+verifyDepsBeforeRun: false
